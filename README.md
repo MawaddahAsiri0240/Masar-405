@@ -13,9 +13,9 @@ Masar is a bilingual (Arabic / English) React web app that helps logistics compa
 
 | Name | Role |
 | --- | --- |
-| `<name>` | `<role, e.g. Front-end / UI>` |
-| `<name>` | `<role, e.g. API integration / readiness logic>` |
-| `<name>` | `<role, e.g. Testing, documentation, deployment>` |
+| `<Danah Alamri>` | `<role, e.g. Front-end / UI>` |
+| `<Mawaddah Asiri>` | `<role, e.g. API integration / readiness logic>` |
+| `<Dima Albaity>` | `<role, e.g. Testing, documentation, deployment>` |
 
 ---
 
