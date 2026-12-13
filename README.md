@@ -1,11 +1,11 @@
-# Masar | مسار — Truck Readiness Platform
+# Masar | مسار - Truck Readiness Platform
 
 CPIT-405 Internet Applications, King Abdulaziz University. Final project.
 
 Masar is a bilingual (Arabic / English) React web app that helps logistics companies decide whether a truck is ready for its next trip. It looks at how much the truck has been used since its last periodic maintenance, its open faults, the trip distance, the road type and the weather at the destination. Then it gives one of three decisions: **Ready**, **Needs check** or **Not ready**, with the reasons and recommended actions.
 
-**Live demo:** `<add your Netlify / Vercel link here>`
-**Video demo:** `<add your video link here>`
+**Live demo:** `<https://masar-405.netlify.app>`
+**Video demo:** `<..>`
 
 ---
 
