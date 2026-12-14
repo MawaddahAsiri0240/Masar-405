@@ -4,8 +4,7 @@ CPIT-405 Internet Applications, King Abdulaziz University. Final project.
 
 Masar is a bilingual (Arabic / English) React web app that helps logistics companies decide whether a truck is ready for its next trip. It looks at how much the truck has been used since its last periodic maintenance, its open faults, the trip distance, the road type and the weather at the destination. Then it gives one of three decisions: **Ready**, **Needs check** or **Not ready**, with the reasons and recommended actions.
 
-**Live demo:** `<https://masar-405.netlify.app>`
-**Video demo:** `<..>`
+**Live demo:** https://masar-405.netlify.app
 
 ---
 
@@ -13,9 +12,9 @@ Masar is a bilingual (Arabic / English) React web app that helps logistics compa
 
 | Name | Role |
 | --- | --- |
-| `<Danah Alamri>` | `<role, e.g. Front-end / UI>` |
-| `<Mawaddah Asiri>` | `<role, e.g. API integration / readiness logic>` |
-| `<Dima Albaity>` | `<role, e.g. Testing, documentation, deployment>` |
+| Danah Alamri | Front-end / UI |
+| Mawaddah Asiri | API integration / readiness logic |
+| Dima Albaity | Testing, documentation, deployment |
 
 ---
 
