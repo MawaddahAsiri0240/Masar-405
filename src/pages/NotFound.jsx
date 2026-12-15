@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useLang } from '../i18n';
+import { useLang } from '../context/i18n';
 
 export default function NotFound({ noAccess }) {
   const { t } = useLang();

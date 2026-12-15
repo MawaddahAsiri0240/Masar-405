@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useLang } from '../i18n';
-import { useStore } from '../store';
+import { useLang } from '../context/i18n';
+import { useStore } from '../context/store';
 
 const demo = [
   ['admin@masar.sa', 'admin123', 'role_admin'],
@@ -37,7 +37,7 @@ export default function Login() {
           {t('password')}
           <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
         </label>
-        {error && <div className="error">{error}</div>}
+        {error && <div className="error" role="alert">{error}</div>}
         <button className="btn primary" type="submit">{t('login')}</button>
 
         <div className="demo">

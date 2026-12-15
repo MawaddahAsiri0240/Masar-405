@@ -1,7 +1,7 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { useLang } from '../i18n';
-import { useAlerts, useStore } from '../store';
-import { ACCESS } from '../access';
+import { useLang } from '../context/i18n';
+import { useAlerts, useStore } from '../context/store';
+import { ACCESS } from '../utils/access';
 
 const links = [
   { to: '/', key: 'dashboard', page: 'dashboard', icon: '◧' },
@@ -25,12 +25,12 @@ export default function Layout() {
           <span className="logo">M</span>
           <span>{t('appName')}</span>
         </div>
-        <nav>
+        <nav aria-label={t('appName')}>
           {links
             .filter((l) => ACCESS[l.page].includes(user.role))
             .map((l) => (
               <NavLink key={l.to} to={l.to} end={l.to === '/'} className="navlink">
-                <span className="icon">{l.icon}</span>
+                <span className="icon" aria-hidden="true">{l.icon}</span>
                 <span>{t(l.key)}</span>
                 {l.key === 'alerts' && alerts.length > 0 && <span className="count">{alerts.length}</span>}
               </NavLink>

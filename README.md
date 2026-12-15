@@ -28,6 +28,9 @@ Masar is a bilingual (Arabic / English) React web app that helps logistics compa
 - **Maintenance:** technicians record periodic maintenance. This resets the truck's baseline and closes its open faults.
 - **Alerts:** delayed trips (driver and vehicle safety check), critical faults, and trucks that are overdue or close to their service.
 - **User management:** only the admin creates user accounts.
+- **Search and filtering:** search trucks by plate or model and trips by ID, driver or plate, and filter both by status.
+- **Feedback:** form validation, loading indicators while the APIs respond, and clear error and success messages.
+- **Accessibility:** labelled form fields, screen-reader announcements for results and errors, and visible keyboard focus.
 - **Arabic / English** with full right-to-left layout, plus a responsive design for mobile.
 
 ## Technologies
@@ -59,7 +62,7 @@ If the routing API is unavailable, the app estimates the distance from the strai
    - **Needs check:** projected usage ≥ 90%, risk ≥ 45, or any open fault
    - **Ready:** everything else
 
-The logic is in `src/readiness.js`.
+The logic is in `src/utils/readiness.js`.
 
 ---
 
@@ -111,15 +114,21 @@ Suggested demo flow:
 
 ```
 src/
-  api.js            OSRM and Open-Meteo calls (with fallback)
-  readiness.js      Health score and trip readiness model
-  store.jsx         App state, auth, alerts (saved in localStorage)
-  i18n.jsx          Arabic / English text and RTL switching
-  access.js         Role-based page access
-  data/             Demo data and Saudi city coordinates
-  components/       Layout, status badge
-  pages/            Login, Dashboard, Trucks, TruckDetails, TripCheck,
-                    Trips, Maintenance, Alerts, Users, NotFound
+  main.jsx            App entry point
+  App.jsx             Routes and role-based route guard
+  index.css           Styles (CSS3, responsive, RTL-aware)
+  context/
+    store.jsx         App state with Context API: auth, trucks, trips, alerts (saved in localStorage)
+    i18n.jsx          Arabic / English text and RTL switching
+  utils/
+    api.js            OSRM and Open-Meteo calls with timeout and fallback
+    readiness.js      Health score and trip readiness model
+    access.js         Which roles can open each page
+    format.js         Date formatting and search helpers
+  data/               Demo data and Saudi city coordinates
+  components/         Layout, Badge, FilterBar (reusable)
+  pages/              Login, Dashboard, Trucks, TruckDetails, TripCheck,
+                      Trips, Maintenance, Alerts, Users, NotFound
 ```
 
 ## Limitations and future work

@@ -1,4 +1,4 @@
-import { useLang } from '../i18n';
+import { useLang } from '../context/i18n';
 
 const cls = { READY: 'ok', CHECK: 'warn', NOT_READY: 'bad', active: 'info', completed: 'ok', delayed: 'bad' };
 

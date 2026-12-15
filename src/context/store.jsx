@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { seedMaintenance, seedTrips, seedTrucks, seedUsers } from './data/seed';
-import { kmSinceService } from './readiness';
+import { seedMaintenance, seedTrips, seedTrucks, seedUsers } from '../data/seed';
+import { kmSinceService } from '../utils/readiness';
 
 const KEY = 'masar_data_v1';
 const SESSION = 'masar_session';

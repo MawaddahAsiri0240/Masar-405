@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useLang } from '../i18n';
-import { useStore } from '../store';
+import { useLang } from '../context/i18n';
+import { useStore } from '../context/store';
 
 const empty = { name: '', email: '', password: '', role: 'manager' };
 
@@ -37,7 +37,7 @@ export default function Users() {
           </select>
         </label>
         <div className="full">
-          {error && <div className="error">{error}</div>}
+          {error && <div className="error" role="alert">{error}</div>}
           <button className="btn primary">+ {t('addUser')}</button>
         </div>
       </form>

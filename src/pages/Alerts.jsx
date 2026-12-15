@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { useLang } from '../i18n';
-import { useAlerts } from '../store';
+import { useLang } from '../context/i18n';
+import { useAlerts } from '../context/store';
 
 export default function Alerts() {
   const { t } = useLang();

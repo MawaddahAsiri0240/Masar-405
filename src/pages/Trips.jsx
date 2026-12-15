@@ -1,15 +1,25 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useLang } from '../i18n';
-import { isDelayed, useStore } from '../store';
+import { useLang } from '../context/i18n';
+import { isDelayed, useStore } from '../context/store';
 import { routeLabel } from '../data/cities';
 import Badge from '../components/Badge';
+import FilterBar from '../components/FilterBar';
+import { formatDateTime, matches } from '../utils/format';
 
 export default function Trips() {
   const { t, lang } = useLang();
   const { trips, trucks, completeTrip } = useStore();
   const plate = (id) => trucks.find((x) => x.id === id)?.plate ?? '-';
-  const fmt = (d) => new Date(d).toLocaleString(lang === 'ar' ? 'ar-SA' : 'en-GB', { dateStyle: 'short', timeStyle: 'short' });
+  const fmt = (d) => formatDateTime(d, lang);
+  const [query, setQuery] = useState('');
+  const [status, setStatus] = useState('all');
   const eta = (x) => new Date(new Date(x.startedAt).getTime() + x.durationH * 3600_000);
+
+  const statusOf = (x) => (isDelayed(x) ? 'delayed' : x.status);
+  const visible = trips.filter(
+    (x) => matches(query, x.id, x.driver, plate(x.truckId)) && (status === 'all' || statusOf(x) === status),
+  );
 
   return (
     <>
@@ -17,6 +27,20 @@ export default function Trips() {
         <h1>{t('trips')}</h1>
         <Link className="btn primary" to="/trip-check">+ {t('tripCheck')}</Link>
       </div>
+      <FilterBar
+        query={query}
+        onQuery={setQuery}
+        placeholder={t('searchTrips')}
+        status={status}
+        onStatus={setStatus}
+        options={[
+          { value: 'active', label: t('inProgress') },
+          { value: 'delayed', label: t('delayed') },
+          { value: 'completed', label: t('completed') },
+        ]}
+        count={visible.length}
+        total={trips.length}
+      />
       <div className="card table-wrap">
         <table>
           <thead>
@@ -27,7 +51,7 @@ export default function Trips() {
             </tr>
           </thead>
           <tbody>
-            {trips.map((x) => {
+            {visible.map((x) => {
               const late = isDelayed(x);
               return (
                 <tr key={x.id}>
@@ -55,7 +79,7 @@ export default function Trips() {
             })}
           </tbody>
         </table>
-        {trips.length === 0 && <p className="muted">{t('noData')}</p>}
+        {visible.length === 0 && <p className="muted">{t(trips.length ? 'noResults' : 'noData')}</p>}
       </div>
     </>
   );

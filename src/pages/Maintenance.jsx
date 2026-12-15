@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { useLang } from '../i18n';
-import { useStore } from '../store';
-import { kmSinceService, truckStatus } from '../readiness';
+import { useLang } from '../context/i18n';
+import { useStore } from '../context/store';
+import { kmSinceService, truckStatus } from '../utils/readiness';
 import Badge from '../components/Badge';
+import { formatDate } from '../utils/format';
 
 export default function Maintenance() {
   const { t, lang } = useLang();
@@ -13,7 +14,7 @@ export default function Maintenance() {
   const [error, setError] = useState('');
 
   const plate = (id) => trucks.find((x) => x.id === id)?.plate ?? '-';
-  const fmt = (d) => new Date(d).toLocaleDateString(lang === 'ar' ? 'ar-SA' : 'en-GB');
+  const fmt = (d) => formatDate(d, lang);
 
   // Trucks most in need of service first
   const queue = [...trucks].sort((a, b) => kmSinceService(b) / b.serviceInterval - kmSinceService(a) / a.serviceInterval);
@@ -42,8 +43,8 @@ export default function Maintenance() {
             <label>{t('maintenanceNotes')}
               <textarea rows="3" value={notes} onChange={(e) => setNotes(e.target.value)} />
             </label>
-            {error && <div className="error">{error}</div>}
-            {msg && <div className="success">{msg}</div>}
+            {error && <div className="error" role="alert">{error}</div>}
+            {msg && <div className="success" role="status">{msg}</div>}
             <button className="btn primary">{t('save')}</button>
           </form>
         </section>

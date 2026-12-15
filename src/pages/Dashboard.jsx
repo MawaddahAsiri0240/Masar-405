@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { useLang } from '../i18n';
-import { isDelayed, useAlerts, useStore } from '../store';
-import { truckHealth, truckStatus } from '../readiness';
+import { useLang } from '../context/i18n';
+import { isDelayed, useAlerts, useStore } from '../context/store';
+import { truckHealth, truckStatus } from '../utils/readiness';
 import { routeLabel } from '../data/cities';
 import Badge from '../components/Badge';
 

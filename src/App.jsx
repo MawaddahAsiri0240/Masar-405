@@ -1,6 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { LangProvider } from './i18n';
-import { StoreProvider, useStore } from './store';
+import { LangProvider } from './context/i18n';
+import { StoreProvider, useStore } from './context/store';
 import Layout from './components/Layout';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
@@ -12,7 +12,7 @@ import Maintenance from './pages/Maintenance';
 import Alerts from './pages/Alerts';
 import Users from './pages/Users';
 import NotFound from './pages/NotFound';
-import { ACCESS } from './access';
+import { ACCESS } from './utils/access';
 
 
 function Guard({ page, children }) {

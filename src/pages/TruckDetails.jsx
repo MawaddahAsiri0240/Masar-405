@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { useLang } from '../i18n';
-import { useStore } from '../store';
-import { kmSinceService, truckHealth, truckStatus } from '../readiness';
+import { useLang } from '../context/i18n';
+import { useStore } from '../context/store';
+import { kmSinceService, truckHealth, truckStatus } from '../utils/readiness';
 import Badge from '../components/Badge';
+import { formatDate } from '../utils/format';
 import NotFound from './NotFound';
 
 export default function TruckDetails() {
@@ -18,7 +19,7 @@ export default function TruckDetails() {
   if (!truck) return <NotFound />;
 
   const logs = maintenance.filter((m) => m.truckId === id);
-  const fmt = (d) => new Date(d).toLocaleDateString(lang === 'ar' ? 'ar-SA' : 'en-GB');
+  const fmt = (d) => formatDate(d, lang);
 
   const submitFault = (e) => {
     e.preventDefault();

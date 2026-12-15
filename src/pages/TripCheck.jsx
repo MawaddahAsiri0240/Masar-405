@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CircleMarker, MapContainer, Polyline, TileLayer, useMap } from 'react-leaflet';
-import { useLang } from '../i18n';
-import { useStore } from '../store';
+import { useLang } from '../context/i18n';
+import { useStore } from '../context/store';
 import { cities, cityById } from '../data/cities';
-import { getRoute, getWeather } from '../api';
-import { assessTrip, ROAD_FACTOR } from '../readiness';
+import { getRoute, getWeather } from '../utils/api';
+import { assessTrip, ROAD_FACTOR } from '../utils/readiness';
 import Badge from '../components/Badge';
 
 function FitBounds({ path }) {
@@ -84,14 +84,17 @@ export default function TripCheck() {
           </select>
         </label>
         <div className="full">
-          {error && <div className="error">{error}</div>}
-          <button className="btn primary" disabled={loading}>{loading ? t('checking') : t('checkReadiness')}</button>
+          {error && <div className="error" role="alert">{error}</div>}
+          <button className="btn primary" disabled={loading} aria-busy={loading}>{loading && <span className="spinner" aria-hidden="true" />}
+            {loading ? t('checking') : t('checkReadiness')}</button>
         </div>
       </form>
 
+      {loading && !result && <div className="card loading-card"><span className="spinner dark" aria-hidden="true" /> {t('checking')}</div>}
+
       {result && (
         <div className="grid2">
-          <section className={`card decision ${result.decision}`}>
+          <section className={`card decision ${result.decision}`} aria-live="polite">
             <div className="row between">
               <h2>{t('decision')}</h2>
               <Badge value={result.decision} />
@@ -124,7 +127,7 @@ export default function TripCheck() {
           </section>
 
           <section className="card map-card">
-            <MapContainer center={[23.8, 44]} zoom={5} scrollWheelZoom={false} className="map">
+            <MapContainer aria-label={t('distance')} center={[23.8, 44]} zoom={5} scrollWheelZoom={false} className="map">
               <TileLayer
                 attribution='&copy; OpenStreetMap contributors'
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
