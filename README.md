@@ -12,9 +12,9 @@ Masar is a bilingual (Arabic / English) React web app that helps logistics compa
 
 | Name | Role |
 | --- | --- |
-| Mawaddah Asiri | Project lead: front-end development (React), API integration, readiness logic, deployment and documentation |
-| Danah Alamri | Presentation and live demo |
-| Dima Albaity | Presentation and live demo |
+| Mawaddah Asiri | Project lead: React development, API integration, readiness logic and deployment |
+| Danah Alamri | Front-end (UI and styling), presentation |
+| Dima Albaity | Documentation (README and user guide), presentation |
 
 ---
 
